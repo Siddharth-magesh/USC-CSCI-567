@@ -221,3 +221,8 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Coursework files pending review and source materials kept locally
+/large_files/*
+!/large_files/README.md
+/local_only/

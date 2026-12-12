@@ -1,0 +1,2023 @@
+\documentclass{article}
+
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{titling}
+
+\setlength{\droptitle}{-8em}
+
+\title{\textbf{Homework 1}\\
+\large CSCI 567: Machine Learning}
+
+\author{
+\begin{tabular}{ll}
+\textbf{Student 1:} & Siddharth Magesh \\
+\textbf{USC ID:} & [redacted] \\[6pt]
+\textbf{Student 2:} & Mohammad Shaban \\
+\textbf{USC ID:} & [redacted]
+\end{tabular}
+}
+
+\date{Fall 2026}
+
+\begin{document}
+
+\maketitle
+
+\section*{Theory-based questions}
+\section*{Problem 1: Linear Algebra and Gradients Warm-up}
+
+\subsection*{Problem 1.1}
+
+\[
+g(\mathbf{w})
+=
+\mathbf{b}^{\top}\mathbf{w}
++
+\frac{1}{2}\mathbf{w}^{\top}A\mathbf{w}
+\]
+
+where \(\mathbf{b}\in\mathbb{R}^n\) is a fixed vector and
+\(A\in\mathbb{R}^{n\times n}\) is a symmetric matrix. Hence,
+
+\[
+A=A^{\top}.
+\]
+
+Taking the gradient with respect to \(\mathbf{w}\),
+
+\[
+\nabla_{\mathbf{w}}g(\mathbf{w})
+=
+\frac{\partial}{\partial\mathbf{w}}
+\left(\mathbf{b}^{\top}\mathbf{w}\right)
++
+\frac{1}{2}
+\frac{\partial}{\partial\mathbf{w}}
+\left(\mathbf{w}^{\top}A\mathbf{w}\right).
+\]
+
+For the first term,
+
+\[
+\frac{\partial}{\partial\mathbf{w}}
+\left(\mathbf{b}^{\top}\mathbf{w}\right)
+=
+\mathbf{b}.
+\]
+
+For the quadratic form,
+
+\[
+\frac{\partial}{\partial\mathbf{w}}
+\left(\mathbf{w}^{\top}A\mathbf{w}\right)
+=
+(A+A^{\top})\mathbf{w}.
+\]
+
+\[
+\nabla_{\mathbf{w}}g(\mathbf{w})
+=
+\mathbf{b}
++
+\frac{1}{2}(A+A^{\top})\mathbf{w}.
+\]
+
+Since \(A=A^{\top}\),
+
+\[
+\begin{aligned}
+\nabla_{\mathbf{w}}g(\mathbf{w})
+&=
+\mathbf{b}
++
+\frac{1}{2}(A+A)\mathbf{w} \\
+&=
+\mathbf{b}
++
+\frac{1}{2}(2A)\mathbf{w}.
+\end{aligned}
+\]
+
+\[
+\boxed{
+\nabla_{\mathbf{w}}g(\mathbf{w})
+=
+\mathbf{b}+A\mathbf{w}
+}
+\]
+
+
+\subsection*{Problem 1.2}
+
+\[
+\mathbf{x}\in\mathbb{R}^n,
+\qquad
+\mathbf{x}\neq\mathbf{0}.
+\]
+
+Let
+
+\[
+\mathbf{x}
+=
+\begin{bmatrix}
+x_1\\
+x_2\\
+\vdots\\
+x_n
+\end{bmatrix},
+\qquad
+\mathbf{x}^{\top}
+=
+\begin{bmatrix}
+x_1 & x_2 & \cdots & x_n
+\end{bmatrix}.
+\]
+
+Then,
+
+\[
+\mathbf{x}\mathbf{x}^{\top}
+=
+\begin{bmatrix}
+x_1\mathbf{x} &
+x_2\mathbf{x} &
+\cdots &
+x_n\mathbf{x}
+\end{bmatrix}
+\in\mathbb{R}^{n\times n}.
+\]
+
+Here every column is a scalar multiple of the same vector
+\(\mathbf{x}\), which will give us only one linearly independent
+column. The other columns can be made as a combination of that
+independent column. So,
+
+\[
+\operatorname{rank}
+\left(\mathbf{x}\mathbf{x}^{\top}\right)
+\leq 1.
+\]
+
+The rank also cannot be zero because \(\mathbf{x}\neq\mathbf{0}\), so
+at least one \(x_i\neq 0\). Therefore,
+\(\mathbf{x}\mathbf{x}^{\top}\) will not be the zero matrix.
+
+So,
+
+\[
+\boxed{
+\operatorname{rank}
+\left(\mathbf{x}\mathbf{x}^{\top}\right)
+=
+1
+}
+\]
+
+\subsection*{Problem 1.3}
+
+\[
+A\in\mathbb{R}^{m\times n}
+\qquad\text{and}\qquad
+B\in\mathbb{R}^{n\times m}.
+\]
+
+\[
+AB\in\mathbb{R}^{m\times m}
+\qquad\text{and}\qquad
+BA\in\mathbb{R}^{n\times n}.
+\]
+
+The trace is the sum of the diagonal elements. So,
+
+\[
+\operatorname{tr}(AB)
+=
+\sum_{i=1}^{m}(AB)_{ii}.
+\tag{1}
+\]
+
+From general matrix multiplication,
+
+\[
+(AB)_{ii}
+=
+\sum_{j=1}^{n}A_{ij}B_{ji}.
+\]
+
+Substituting this in equation (1),
+
+\[
+\operatorname{tr}(AB)
+=
+\sum_{i=1}^{m}
+\sum_{j=1}^{n}
+A_{ij}B_{ji}.
+\]
+
+Similarly,
+
+\[
+\operatorname{tr}(BA)
+=
+\sum_{j=1}^{n}(BA)_{jj}.
+\]
+
+The \(j\)-th diagonal element of \(BA\) is
+
+\[
+(BA)_{jj}
+=
+\sum_{i=1}^{m}B_{ji}A_{ij}.
+\]
+
+\[
+\operatorname{tr}(BA)
+=
+\sum_{j=1}^{n}
+\sum_{i=1}^{m}
+B_{ji}A_{ij}.
+\]
+
+We can exchange these scalar products because
+
+\[
+B_{ji}A_{ij}
+=
+A_{ij}B_{ji}.
+\]
+
+We can also exchange the order of the summations. Therefore,
+
+\[
+\operatorname{tr}(BA)
+=
+\sum_{i=1}^{m}
+\sum_{j=1}^{n}
+A_{ij}B_{ji}.
+\]
+
+Comparing this with \(\operatorname{tr}(AB)\), we get
+
+\[
+\boxed{
+\operatorname{tr}(AB)
+=
+\operatorname{tr}(BA)
+}
+\]
+
+
+\subsection*{Problem 1.4}
+
+\[
+A=
+\begin{bmatrix}
+2 & 1\\
+1 & 2
+\end{bmatrix}.
+\]
+
+We need to prove that \(A\) is positive semidefinite, that is,
+
+\[
+\mathbf{x}^{\top}A\mathbf{x}\geq 0.
+\]
+
+\[
+\mathbf{x}\in\mathbb{R}^2,
+\qquad
+\mathbf{x}
+=
+\begin{bmatrix}
+x_1\\
+x_2
+\end{bmatrix}.
+\]
+
+\[
+\mathbf{x}^{\top}A
+=
+\begin{bmatrix}
+x_1 & x_2
+\end{bmatrix}
+\begin{bmatrix}
+2 & 1\\
+1 & 2
+\end{bmatrix}
+=
+\begin{bmatrix}
+2x_1+x_2 & x_1+2x_2
+\end{bmatrix}.
+\]
+
+\[
+\begin{aligned}
+\mathbf{x}^{\top}A\mathbf{x}
+&=
+\begin{bmatrix}
+2x_1+x_2 & x_1+2x_2
+\end{bmatrix}
+\begin{bmatrix}
+x_1\\
+x_2
+\end{bmatrix} \\
+&=
+(2x_1+x_2)x_1+(x_1+2x_2)x_2 \\
+&=
+2x_1^2+x_1x_2+x_1x_2+2x_2^2 \\
+&=
+2x_1^2+2x_1x_2+2x_2^2.
+\end{aligned}
+\tag{1}
+\]
+
+Using the sum of squares,
+
+\[
+(x_1+x_2)^2
+=
+x_1^2+2x_1x_2+x_2^2,
+\]
+
+\[
+2x_1x_2
+=
+(x_1+x_2)^2-x_1^2-x_2^2.
+\tag{2}
+\]
+
+Substituting equation (2) into equation (1),
+
+\[
+\begin{aligned}
+\mathbf{x}^{\top}A\mathbf{x}
+&=
+2x_1^2+2x_2^2
++(x_1+x_2)^2-x_1^2-x_2^2 \\
+&=
+x_1^2+x_2^2+(x_1+x_2)^2.
+\end{aligned}
+\]
+
+\[
+x_1^2\geq 0,
+\qquad
+x_2^2\geq 0,
+\qquad
+(x_1+x_2)^2\geq 0.
+\]
+
+Hence,
+
+\[
+\mathbf{x}^{\top}A\mathbf{x}\geq 0
+\qquad
+\text{for all }\mathbf{x}\in\mathbb{R}^2.
+\]
+
+\[
+\boxed{A\text{ is positive semidefinite}.}
+\]
+
+\section*{Problem 2: Name That Failure}
+
+\subsection*{Problem 2.1}
+
+The issue is \textbf{distribution shift (external validity)} because the model was initially trained on movie reviews collected in 2019, which would have contained particular English slang and words unique to that time period and was considered to be an IID dataset. However, when the same model is tested on a dataset from 2026 with modified slang, its accuracy drops because of new and unseen data, such as words or terms from the 2026 time period, even though the test samples within the 2026 dataset are considered to be IID. This states that strong IID test accuracy does not guarantee better performance or the same level of accuracy in a new setting, even if the samples in the new setting are IID.
+
+
+\subsection*{Problem 2.2}
+
+This is a \textbf{data contamination issue} because, during the training phase, the model's data collection may have been performed using automatic web-scraping tools. There is a high probability that public GitHub repositories were collected because they were publicly accessible. This would have allowed the model to learn from the test dataset and overfit to it. Therefore, this is a misleading benchmark score. To obtain a true score, we would have to evaluate the model using questions from a private or unseen test set. To check whether the model has learned the test data, we can perform an \(n\)-gram sequence-overlap audit or a guided-instruction test.
+
+
+\subsection*{Problem 2.3}
+
+This is an \textbf{adaptive overfitting issue} because the team did not leak the data directly, but instead indirectly adapted the model to overfit to the particular public test dataset. Instead of improving the generalization level of the model, they made the model overfit to that particular dataset and improved its accuracy on it. If they evaluate the model on a new set of samples drawn from the same IID distribution, the model's accuracy will drop comparatively. This would indicate that the indirect leakage of information from the public test set influenced the model.
+
+
+\subsection*{Problem 2.4}
+
+This is a \textbf{construct validity issue} because the given multiple-choice questions may have tested the model only on particular areas of the medical field, while in real-world settings the distribution is much broader and various cases can occur. The main point here is that the model could be good at pattern matching instead of actual general reasoning. Therefore, when out-of-distribution data appears, the model could fail in real-world situations despite its higher exam accuracy. This concludes that a higher score in a particular field does not guarantee stronger general reasoning ability in the model. We can also perform a latent-factor test that measures the model's actual logical reasoning ability.
+
+\section*{Problem 3: How Much Can You Trust a Test-Set Number?}
+
+\subsection*{Problem 3.1}
+
+From Hoeffding's inequality,
+
+\[
+P\left(\left|\widehat{\mu}-\mu\right|\geq\epsilon\right)
+\leq
+2\exp\left(-2n\epsilon^2\right).
+\]
+
+We need to find the minimum value of \(n\) such that the empirical test
+accuracy is within \(\epsilon\) of the true accuracy with a minimum
+probability of \(1-\delta\). Therefore, the probability of failure must
+be at most \(\delta\):
+
+\[
+2\exp\left(-2n\epsilon^2\right)\leq\delta.
+\]
+
+Dividing both sides by \(2\),
+
+\[
+\exp\left(-2n\epsilon^2\right)
+\leq
+\frac{\delta}{2}.
+\]
+
+Taking the natural logarithm on both sides,
+
+\[
+\ln\left(\exp\left(-2n\epsilon^2\right)\right)
+\leq
+\ln\left(\frac{\delta}{2}\right).
+\]
+
+\(\ln(\exp(a))=a\),
+
+\[
+-2n\epsilon^2
+\leq
+\ln\left(\frac{\delta}{2}\right).
+\]
+
+Multiplying both sides by \(-1\) reverses the inequality:
+
+\[
+2n\epsilon^2
+\geq
+-\ln\left(\frac{\delta}{2}\right).
+\]
+
+\[
+-\ln\left(\frac{a}{b}\right)
+=
+\ln\left(\frac{b}{a}\right),
+\]
+
+\[
+2n\epsilon^2
+\geq
+\ln\left(\frac{2}{\delta}\right).
+\]
+
+\[
+n
+\geq
+\frac{\ln(2/\delta)}{2\epsilon^2}.
+\]
+
+Since \(n\) must be an integer, the minimum required test-set size is
+
+\[
+\boxed{
+n
+=
+\left\lceil
+\frac{\ln(2/\delta)}{2\epsilon^2}
+\right\rceil
+}.
+\]
+
+This also shows the relation
+
+\[
+n\propto\frac{1}{\epsilon^2},
+\]
+
+so the number of samples increases when the allowed error decreases.
+
+For the evaluation, we are given
+
+\[
+\delta=0.05.
+\]
+
+For \(\epsilon=0.01\),
+
+\[
+\begin{aligned}
+n
+&\geq
+\frac{\ln(2/0.05)}{2(0.01)^2}\\
+&=
+\frac{\ln(40)}{2(0.0001)}\\
+&=
+\frac{3.688879}{0.0002}\\
+&=
+18444.397.
+\end{aligned}
+\]
+
+Rounding up to the next integer,
+
+\[
+\boxed{n=18445}.
+\]
+
+Therefore, a minimum of \(18445\) test samples is needed.
+
+For \(\epsilon=0.001\),
+
+\[
+\begin{aligned}
+n
+&\geq
+\frac{\ln(2/0.05)}{2(0.001)^2}\\
+&=
+\frac{\ln(40)}{2(0.000001)}\\
+&=
+\frac{3.688879}{0.000002}\\
+&=
+1844439.727.
+\end{aligned}
+\]
+
+Rounding up to the next integer,
+
+\[
+\boxed{n=1844440}.
+\]
+
+Therefore, a minimum of \(1844440\) test samples is needed.
+
+For the cost of one more decimal digit of certified precision, we use
+
+\[
+n\propto\frac{1}{\epsilon^2}.
+\]
+
+Adding one more decimal digit means reducing \(\epsilon\) by a factor of
+\(10\):
+
+\[
+\epsilon_{\text{new}}
+=
+\frac{\epsilon}{10}.
+\]
+
+Then,
+
+\[
+n_{\text{new}}
+\propto
+\frac{1}{(\epsilon/10)^2}
+=
+\frac{100}{\epsilon^2}.
+\]
+
+Therefore,
+
+\[
+\boxed{n_{\text{new}}=100n}.
+\]
+
+So, adding one more decimal digit of certified precision requires
+approximately \(100\) times more test data to maintain the same
+confidence level.
+
+
+\subsection*{Problem 3.2}
+
+\[
+\mu
+=
+\text{true model accuracy on distribution }D
+\]
+
+\[
+\mu
+\longrightarrow
+\text{probability that the model predicts correctly on }D
+\]
+
+The model is tested on two independent test sets of sizes \(n_1\) and
+\(n_2\), drawn i.i.d.\ from \(D\), giving measured accuracies \(A_1\)
+and \(A_2\).
+
+Hoeffding's inequality gives
+
+\[
+P\left(\left|\overline{z}-\mu\right|\geq\epsilon\right)
+\leq
+2\exp\left(-2n\epsilon^2\right).
+\]
+
+\[
+2\exp\left(-2n\epsilon^2\right)
+=
+\delta
+\qquad\longrightarrow\qquad
+\text{solve for }\epsilon.
+\]
+
+Need to find
+
+\[
+I_j
+=
+\left[A_j-\epsilon_j,\;A_j+\epsilon_j\right].
+\]
+
+For that, find \(\epsilon\):
+
+\[
+\begin{aligned}
+\exp\left(-2n\epsilon^2\right)
+&=
+\frac{\delta}{2}
+&&\longrightarrow
+\text{taking natural log}
+\\[3pt]
+\ln\left(\exp\left(-2n\epsilon^2\right)\right)
+&=
+\ln\left(\frac{\delta}{2}\right)
+\\[3pt]
+-2n\epsilon^2
+&=
+\ln\left(\frac{\delta}{2}\right)
+&&
+\left(
+-\ln\left(\frac{a}{b}\right)
+=
+\ln\left(\frac{b}{a}\right)
+\right)
+\\[3pt]
+2n\epsilon^2
+&=
+-\ln\left(\frac{\delta}{2}\right)
+\\[3pt]
+2n\epsilon^2
+&=
+\ln\left(\frac{2}{\delta}\right)
+\\[3pt]
+\epsilon^2
+&=
+\frac{\ln(2/\delta)}{2n}
+\\[3pt]
+\epsilon
+&=
+\left[
+\frac{\ln(2/\delta)}{2n}
+\right]^{1/2}.
+\end{aligned}
+\]
+
+
+\subsubsection*{(i)}
+
+For a \(95\%\) confidence interval,
+
+\[
+\delta=0.05.
+\]
+
+The two half-width calculations are
+
+\[
+\begin{alignedat}{2}
+n_1&=50000,
+\qquad\qquad
+&
+n_2&=10000,
+\\[5pt]
+\epsilon_1
+&=
+\left[
+\frac{\ln(2/0.05)}{2(50000)}
+\right]^{1/2},
+&
+\epsilon_2
+&=
+\left[
+\frac{\ln(2/0.05)}{2(10000)}
+\right]^{1/2},
+\\[5pt]
+&=
+\left[
+\frac{\ln(40)}{100000}
+\right]^{1/2},
+&
+&=
+\left[
+\frac{\ln(40)}{20000}
+\right]^{1/2},
+\\[5pt]
+&=
+\left[
+\frac{3.688879}{100000}
+\right]^{1/2},
+&
+&=
+\left[
+\frac{3.688879}{20000}
+\right]^{1/2},
+\\[5pt]
+\epsilon_1
+&=
+0.00607,
+&
+\epsilon_2
+&=
+0.01358.
+\end{alignedat}
+\]
+
+Therefore,
+
+\[
+\begin{aligned}
+I_1
+&=
+\left[
+A_1-0.00607,\;
+A_1+0.00607
+\right]
+&&\longrightarrow
+\text{first interval within }0.607\%,
+\\[5pt]
+I_2
+&=
+\left[
+A_2-0.01358,\;
+A_2+0.01358
+\right]
+&&\longrightarrow
+\text{second interval within }1.358\%.
+\end{aligned}
+\]
+
+When we use a larger test sample \(n\), the interval error \(\epsilon\)
+gets reduced:
+
+\[
+\text{larger }n
+\qquad\longrightarrow\qquad
+\text{lower uncertainty}.
+\]
+
+
+\subsubsection*{(ii)(a)}
+
+Probability that simultaneous validity fails:
+
+\[
+\begin{alignedat}{2}
+I_1
+&=
+\left[
+A_1-\epsilon_1,\;
+A_1+\epsilon_1
+\right],
+\qquad
+&
+I_2
+&=
+\left[
+A_2-\epsilon_2,\;
+A_2+\epsilon_2
+\right],
+\\[5pt]
+E_1
+&=
+\{\mu\in I_1\},
+&
+E_2
+&=
+\{\mu\in I_2\}.
+\end{alignedat}
+\]
+
+Both \(A_1\) and \(A_2\) come from \(D\), so they have the same true
+accuracy \(\mu\).
+
+\[
+\begin{alignedat}{2}
+P(E_1)
+&\geq
+1-\delta_1,
+\qquad
+&
+P(E_2)
+&\geq
+1-\delta_2
+&&\quad\text{interval succeeds},
+\\[5pt]
+P(E_1^c)
+&\leq
+\delta_1,
+&
+P(E_2^c)
+&\leq
+\delta_2
+&&\quad\text{interval fails}.
+\end{alignedat}
+\]
+
+At least one interval fails for simultaneous validity:
+
+\[
+(E_1\cap E_2)^c
+=
+E_1^c\cup E_2^c.
+\]
+
+Using the union bound,
+
+\[
+P(A\cup B)
+\leq
+P(A)+P(B).
+\]
+
+Therefore,
+
+\[
+\begin{aligned}
+P(E_1^c\cup E_2^c)
+&\leq
+P(E_1^c)+P(E_2^c)
+\\
+&\leq
+\delta_1+\delta_2.
+\end{aligned}
+\]
+
+\[
+\boxed{
+P(\text{simultaneous validity fails})
+\leq
+\delta_1+\delta_2
+}
+\]
+
+For \(\delta_1=\delta_2=0.05\),
+
+\[
+\begin{aligned}
+P(E_1^c\cup E_2^c)
+&\leq
+0.05+0.05
+\\
+&\leq
+0.10
+\qquad (10\%).
+\end{aligned}
+\]
+
+Probability that both intervals are simultaneously valid:
+
+\[
+\begin{aligned}
+P(E_1\cap E_2)
+&\geq
+1-P(E_1^c\cup E_2^c)
+\\
+&\geq
+1-0.10
+\\
+&=
+0.90
+\qquad (90\%).
+\end{aligned}
+\]
+
+\subsubsection*{(ii)(b)}
+
+To prove that the intervals overlap:
+
+Both the intervals are simultaneously valid at \(E_1\cap E_2\),
+
+\[
+\mu\in I_1
+\qquad
+\mu\in I_2.
+\]
+
+\[
+|A_1-\mu|\leq\epsilon_1
+\qquad
+|A_2-\mu|\leq\epsilon_2.
+\]
+
+Need to prove
+
+\[
+|A_1-A_2|
+\leq
+\epsilon_1+\epsilon_2.
+\]
+
+\[
+\begin{aligned}
+A_1-A_2
+&=
+(A_1-\mu)-(A_2-\mu)\\
+&=
+(A_1-\mu)+(\mu-A_2).
+\end{aligned}
+\]
+
+\[
+|A_1-A_2|
+=
+|(A_1-\mu)+(\mu-A_2)|.
+\]
+
+Apply the triangle inequality:
+
+\[
+|x+y|\leq |x|+|y|.
+\]
+
+\[
+\begin{aligned}
+|A_1-A_2|
+&\leq
+|A_1-\mu|+|\mu-A_2|\\
+|A_1-A_2|
+&\leq
+|A_1-\mu|+|-(A_2-\mu)|\\
+|A_1-A_2|
+&\leq
+|A_1-\mu|+|A_2-\mu|.
+\end{aligned}
+\]
+
+\[
+\begin{aligned}
+E_1\text{ is true, hence:}
+\qquad
+|A_1-\mu|&\leq\epsilon_1,\\
+E_2\text{ is true, hence:}
+\qquad
+|A_2-\mu|&\leq\epsilon_2.
+\end{aligned}
+\]
+
+Therefore,
+
+\[
+\boxed{
+|A_1-A_2|
+\leq
+\epsilon_1+\epsilon_2
+}.
+\]
+
+\[
+\epsilon_1=0.00607
+\qquad
+\epsilon_2=0.01358.
+\]
+
+\[
+\begin{aligned}
+\epsilon_1+\epsilon_2
+&=
+0.00607+0.01358\\
+&=
+0.01965.
+\end{aligned}
+\]
+
+\[
+|A_1-A_2|
+\leq
+0.01965.
+\]
+
+\[
+|A_1-A_2|
+\leq
+1.97\%.
+\]
+
+So, if both the intervals are valid, they cannot be farther apart than
+this.
+
+\section*{Problem 4: Why Mini-Batches Are Less Noisy Than Single-Example SGD}
+
+For the fixed parameter \(\mathbf{w}\),
+
+\[
+\mathbf{g}
+=
+\nabla\widehat{R}(\mathbf{w})
+=
+\frac{1}{n}\sum_{i=1}^{n}\mathbf{g}_i
+\qquad\longrightarrow\qquad
+\text{full gradient}.
+\]
+
+The gradient noise of the training set is
+
+\[
+\sigma^2
+=
+\frac{1}{n}
+\sum_{i=1}^{n}
+\left\|
+\mathbf{g}_i-\mathbf{g}
+\right\|^2.
+\]
+
+
+\subsection*{Problem 4.1}
+
+The index \(I\) is drawn uniformly from
+\(\{1,\ldots,n\}\), so every example has probability
+
+\[
+P(I=i)=\frac{1}{n}.
+\]
+
+Need to prove
+
+\[
+\mathbb{E}[\mathbf{g}_I]=\mathbf{g}.
+\]
+
+The randomly selected gradient can be any one of
+
+\[
+\mathbf{g}_I
+=
+\begin{cases}
+\mathbf{g}_1, & I=1,\\
+\mathbf{g}_2, & I=2,\\
+\vdots\\
+\mathbf{g}_n, & I=n.
+\end{cases}
+\]
+
+Each one has probability \(1/n\). Therefore,
+
+\[
+\begin{aligned}
+\mathbb{E}[\mathbf{g}_I]
+&=
+\sum_{i=1}^{n}
+P(I=i)\mathbf{g}_i\\
+&=
+\sum_{i=1}^{n}
+\frac{1}{n}\mathbf{g}_i\\
+&=
+\frac{1}{n}
+\sum_{i=1}^{n}\mathbf{g}_i.
+\end{aligned}
+\]
+
+From the definition of the full gradient,
+
+\[
+\mathbf{g}
+=
+\frac{1}{n}
+\sum_{i=1}^{n}\mathbf{g}_i.
+\]
+
+Hence,
+
+\[
+\boxed{
+\mathbb{E}[\mathbf{g}_I]=\mathbf{g}
+}.
+\]
+
+A particular randomly selected gradient \(\mathbf{g}_I\) will not
+usually be equal to the full gradient. But if we repeat the uniform
+selection and average the gradients over repeated trials, it will
+approach the full gradient \(\mathbf{g}\).
+
+Now, need to prove
+
+\[
+\mathbb{E}
+\left[
+\left\|
+\mathbf{g}_I-\mathbf{g}
+\right\|^2
+\right]
+=
+\sigma^2.
+\]
+
+The squared difference between the selected gradient and the full
+gradient is
+
+\[
+\left\|
+\mathbf{g}_I-\mathbf{g}
+\right\|^2.
+\]
+
+Since \(P(I=i)=1/n\),
+
+\[
+\begin{aligned}
+\mathbb{E}
+\left[
+\left\|
+\mathbf{g}_I-\mathbf{g}
+\right\|^2
+\right]
+&=
+\sum_{i=1}^{n}
+P(I=i)
+\left\|
+\mathbf{g}_i-\mathbf{g}
+\right\|^2\\
+&=
+\sum_{i=1}^{n}
+\frac{1}{n}
+\left\|
+\mathbf{g}_i-\mathbf{g}
+\right\|^2\\
+&=
+\frac{1}{n}
+\sum_{i=1}^{n}
+\left\|
+\mathbf{g}_i-\mathbf{g}
+\right\|^2.
+\end{aligned}
+\]
+
+From the definition of gradient noise,
+
+\[
+\sigma^2
+=
+\frac{1}{n}
+\sum_{i=1}^{n}
+\left\|
+\mathbf{g}_i-\mathbf{g}
+\right\|^2.
+\]
+
+Therefore,
+
+\[
+\boxed{
+\mathbb{E}
+\left[
+\left\|
+\mathbf{g}_I-\mathbf{g}
+\right\|^2
+\right]
+=
+\sigma^2
+}.
+\]
+
+
+\subsection*{Problem 4.2}
+
+The indices \(I_1,\ldots,I_B\) are drawn independently and uniformly
+with replacement.
+
+The mini-batch gradient is
+
+\[
+\widehat{\mathbf{g}}_B
+=
+\frac{1}{B}
+\sum_{b=1}^{B}
+\mathbf{g}_{I_b}.
+\]
+
+First, need to prove unbiasedness:
+
+\[
+\mathbb{E}
+\left[
+\widehat{\mathbf{g}}_B
+\right]
+=
+\mathbf{g}.
+\]
+
+\[
+\begin{aligned}
+\mathbb{E}
+\left[
+\widehat{\mathbf{g}}_B
+\right]
+&=
+\mathbb{E}
+\left[
+\frac{1}{B}
+\sum_{b=1}^{B}
+\mathbf{g}_{I_b}
+\right]\\
+&=
+\frac{1}{B}
+\sum_{b=1}^{B}
+\mathbb{E}
+\left[
+\mathbf{g}_{I_b}
+\right].
+\end{aligned}
+\]
+
+Every sample gradient is unbiased:
+
+\[
+\mathbb{E}
+\left[
+\mathbf{g}_{I_b}
+\right]
+=
+\mathbf{g}.
+\]
+
+Hence,
+
+\[
+\begin{aligned}
+\mathbb{E}
+\left[
+\widehat{\mathbf{g}}_B
+\right]
+&=
+\frac{1}{B}
+\sum_{b=1}^{B}\mathbf{g}\\
+&=
+\frac{1}{B}
+\left[
+\underbrace{
+\mathbf{g}+\mathbf{g}+\cdots+\mathbf{g}
+}_{B\text{ times}}
+\right]\\
+&=
+\frac{1}{B}(B\mathbf{g})\\
+&=
+\mathbf{g}.
+\end{aligned}
+\]
+
+\[
+\boxed{
+\mathbb{E}
+\left[
+\widehat{\mathbf{g}}_B
+\right]
+=
+\mathbf{g}
+}.
+\]
+
+Averaging several unbiased gradients does not introduce bias.
+
+Now, need to prove the noise reduction:
+
+\[
+\mathbb{E}
+\left[
+\left\|
+\widehat{\mathbf{g}}_B-\mathbf{g}
+\right\|^2
+\right]
+=
+\frac{\sigma^2}{B}.
+\]
+
+\textbf{Define the noise vector}
+
+\[
+\boldsymbol{\varepsilon}_b
+=
+\mathbf{g}_{I_b}-\mathbf{g}.
+\]
+
+The mean of each noise vector is
+
+\[
+\begin{aligned}
+\mathbb{E}
+\left[
+\boldsymbol{\varepsilon}_b
+\right]
+&=
+\mathbb{E}
+\left[
+\mathbf{g}_{I_b}-\mathbf{g}
+\right]\\
+&=
+\mathbb{E}
+\left[
+\mathbf{g}_{I_b}
+\right]
+-
+\mathbf{g}\\
+&=
+\mathbf{g}-\mathbf{g}\\
+&=
+\mathbf{0}.
+\end{aligned}
+\]
+
+In the previous section, we proved that 
+
+\[
+\mathbb{E}
+\left[
+\left\|
+\boldsymbol{\varepsilon}_b
+\right\|^2
+\right]
+=
+\mathbb{E}
+\left[
+\left\|
+\mathbf{g}_{I_b}-\mathbf{g}
+\right\|^2
+\right]
+=
+\sigma^2.
+\]
+
+\textbf{Write the mini-batch error}
+
+\[
+\begin{aligned}
+\widehat{\mathbf{g}}_B-\mathbf{g}
+&=
+\frac{1}{B}
+\sum_{b=1}^{B}
+\mathbf{g}_{I_b}
+-
+\mathbf{g}\\
+&=
+\frac{1}{B}
+\sum_{b=1}^{B}
+\mathbf{g}_{I_b}
+-
+\frac{1}{B}
+\sum_{b=1}^{B}
+\mathbf{g}\\
+&=
+\frac{1}{B}
+\sum_{b=1}^{B}
+\left(
+\mathbf{g}_{I_b}-\mathbf{g}
+\right)\\
+&=
+\frac{1}{B}
+\sum_{b=1}^{B}
+\boldsymbol{\varepsilon}_b.
+\end{aligned}
+\]
+
+\[
+\boxed{
+\widehat{\mathbf{g}}_B-\mathbf{g}
+=
+\frac{1}{B}
+\sum_{b=1}^{B}
+\boldsymbol{\varepsilon}_b
+}.
+\]
+
+The mini-batch gradient noise is the average of the \(B\) individual
+noise vectors.
+
+\textbf{Expand the squared error}
+
+\[
+\begin{aligned}
+\left\|
+\widehat{\mathbf{g}}_B-\mathbf{g}
+\right\|^2
+&=
+\left\|
+\frac{1}{B}
+\sum_{b=1}^{B}
+\boldsymbol{\varepsilon}_b
+\right\|^2\\
+&=
+\left(
+\frac{1}{B}
+\sum_{b=1}^{B}
+\boldsymbol{\varepsilon}_b
+\right)^{\top}
+\left(
+\frac{1}{B}
+\sum_{c=1}^{B}
+\boldsymbol{\varepsilon}_c
+\right)\\
+&=
+\frac{1}{B^2}
+\sum_{b=1}^{B}
+\sum_{c=1}^{B}
+\boldsymbol{\varepsilon}_b^{\top}
+\boldsymbol{\varepsilon}_c.
+\end{aligned}
+\]
+
+\textbf{Separate the diagonal and cross terms}
+
+\[
+\begin{aligned}
+\mathbb{E}
+\left[
+\left\|
+\widehat{\mathbf{g}}_B-\mathbf{g}
+\right\|^2
+\right]
+=
+\frac{1}{B^2}
+\left[
+\sum_{b=1}^{B}
+\mathbb{E}
+\left[
+\left\|
+\boldsymbol{\varepsilon}_b
+\right\|^2
+\right]
++
+\sum_{\substack{b,c=1\\b\neq c}}^{B}
+\mathbb{E}
+\left[
+\boldsymbol{\varepsilon}_b^{\top}
+\boldsymbol{\varepsilon}_c
+\right]
+\right].
+\end{aligned}
+\]
+
+For \(b\neq c\), the samples are independent. Therefore,
+
+\[
+\begin{aligned}
+\mathbb{E}
+\left[
+\boldsymbol{\varepsilon}_b^{\top}
+\boldsymbol{\varepsilon}_c
+\right]
+&=
+\mathbb{E}
+\left[
+\boldsymbol{\varepsilon}_b
+\right]^{\top}
+\mathbb{E}
+\left[
+\boldsymbol{\varepsilon}_c
+\right]\\
+&=
+\mathbf{0}^{\top}\mathbf{0}\\
+&=
+0.
+\end{aligned}
+\]
+
+So, all cross terms have expectation zero:
+
+\[
+\mathbb{E}
+\left[
+\boldsymbol{\varepsilon}_b^{\top}
+\boldsymbol{\varepsilon}_c
+\right]
+=
+0
+\qquad
+\text{when }b\neq c.
+\]
+
+For the diagonal terms,
+
+\[
+\mathbb{E}
+\left[
+\left\|
+\boldsymbol{\varepsilon}_b
+\right\|^2
+\right]
+=
+\sigma^2.
+\]
+
+\textbf{Take the expectation}
+
+\[
+\begin{aligned}
+\mathbb{E}
+\left[
+\left\|
+\widehat{\mathbf{g}}_B-\mathbf{g}
+\right\|^2
+\right]
+&=
+\frac{1}{B^2}
+\left[
+\sum_{b=1}^{B}\sigma^2+0
+\right]\\
+&=
+\frac{1}{B^2}
+\left(B\sigma^2\right)\\
+&=
+\frac{\sigma^2}{B}.
+\end{aligned}
+\]
+
+\[
+\boxed{
+\mathbb{E}
+\left[
+\left\|
+\widehat{\mathbf{g}}_B-\mathbf{g}
+\right\|^2
+\right]
+=
+\frac{\sigma^2}{B}
+}.
+\]
+
+The average does not change the expected gradient, but it reduces the
+gradient noise by a factor of \(B\).
+
+\section*{Problem 5: Linear Regression : Closed Form, GD, SGD}
+
+\subsection*{Problem 5.1: Closed Form}
+
+The empirical risk is
+
+\[
+\widehat{R}(\mathbf{w})
+=
+\frac{1}{2n}
+\left\|
+X\mathbf{w}-\mathbf{y}
+\right\|^2
+\qquad
+\text{(mean squared error)}.
+\]
+
+\[
+X\in\mathbb{R}^{n\times d},
+\qquad
+\mathbf{y}\in\mathbb{R}^{n},
+\qquad
+\mathbf{w}\in\mathbb{R}^{d}.
+\]
+
+For the \(i\)-th example,
+
+\[
+\widehat{y}_i
+=
+\mathbf{x}_i^{\top}\mathbf{w}
+=
+\mathbf{w}^{\top}\mathbf{x}_i.
+\]
+
+Therefore,
+
+\[
+X\mathbf{w}-\mathbf{y}
+=
+\begin{bmatrix}
+\mathbf{w}^{\top}\mathbf{x}_1-y_1\\
+\mathbf{w}^{\top}\mathbf{x}_2-y_2\\
+\vdots\\
+\mathbf{w}^{\top}\mathbf{x}_n-y_n
+\end{bmatrix},
+\]
+
+\[
+\left\|X\mathbf{w}-\mathbf{y}\right\|^2
+=
+\sum_{i=1}^{n}
+\left(
+\mathbf{w}^{\top}\mathbf{x}_i-y_i
+\right)^2.
+\]
+
+The empirical risk in matrix is written as
+
+\[
+\widehat{R}(\mathbf{w})
+=
+\frac{1}{2n}
+\left(X\mathbf{w}-\mathbf{y}\right)^{\top}
+\left(X\mathbf{w}-\mathbf{y}\right).
+\]
+
+\textbf{Gradient computation:}
+
+\[
+\begin{aligned}
+\widehat{R}(\mathbf{w})
+&=
+\frac{1}{2n}
+\left(X\mathbf{w}-\mathbf{y}\right)^{\top}
+\left(X\mathbf{w}-\mathbf{y}\right)\\
+&=
+\frac{1}{2n}
+\left[
+\mathbf{w}^{\top}X^{\top}X\mathbf{w}
+-
+\mathbf{y}^{\top}X\mathbf{w}
+-
+\mathbf{w}^{\top}X^{\top}\mathbf{y}
++
+\mathbf{y}^{\top}\mathbf{y}
+\right].
+\end{aligned}
+\]
+
+\(\mathbf{y}^{\top}X\mathbf{w}\) is a scalar,
+
+\[
+\mathbf{y}^{\top}X\mathbf{w}
+=
+\left(\mathbf{y}^{\top}X\mathbf{w}\right)^{\top}
+=
+\mathbf{w}^{\top}X^{\top}\mathbf{y}.
+\]
+
+\[
+\widehat{R}(\mathbf{w})
+=
+\frac{1}{2n}
+\left[
+\mathbf{w}^{\top}X^{\top}X\mathbf{w}
+-
+2\mathbf{w}^{\top}X^{\top}\mathbf{y}
++
+\mathbf{y}^{\top}\mathbf{y}
+\right].
+\]
+
+\[
+\nabla_{\mathbf{w}}\widehat{R}(\mathbf{w})
+=
+\frac{1}{2n}
+\left[
+2X^{\top}X\mathbf{w}
+-
+2X^{\top}\mathbf{y}
+\right].
+\]
+
+Hence,
+
+\[
+\boxed{
+\nabla_{\mathbf{w}}\widehat{R}(\mathbf{w})
+=
+\frac{1}{n}
+X^{\top}
+\left(X\mathbf{w}-\mathbf{y}\right)
+}.
+\]
+
+\textbf{Finding the normal equation:}
+
+\[
+\nabla_{\mathbf{w}}\widehat{R}(\mathbf{w})=0.
+\]
+
+\[
+\frac{1}{n}
+X^{\top}
+\left(X\mathbf{w}-\mathbf{y}\right)
+=
+0.
+\]
+
+\[
+\boxed{
+X^{\top}X\mathbf{w}
+=
+X^{\top}\mathbf{y}
+}
+\qquad
+\text{(normal equation)}.
+\]
+
+If \(X^{\top}X\) is invertible, the closed-form solution is
+
+\[
+\boxed{
+\mathbf{w}_{\mathrm{LS}}
+=
+\left(X^{\top}X\right)^{-1}
+X^{\top}\mathbf{y}
+}.
+\]
+
+For the code, the normal equation was solved using
+\texttt{np.linalg.solve} without calculating the inverse explicitly.
+
+\textbf{Empirical-risk results from the code:}
+
+\[
+\begin{array}{c|c}
+\text{Measurement} & \text{Empirical risk}\\
+\hline
+\widehat{R}_{\mathrm{train}}
+\left(\mathbf{w}_{\mathrm{LS}}\right)
+&
+0.117523\\
+\widehat{R}_{\mathrm{train}}(\mathbf{0})
+&
+37.6633\\
+\widehat{R}_{\mathrm{test}}
+\left(\mathbf{w}_{\mathrm{LS}}\right)
+&
+0.139395
+\end{array}
+\]
+
+The test risk is higher than the training risk by
+
+\[
+0.139395-0.117523
+=
+\boxed{0.021872}.
+\]
+
+The noise floor is
+
+\[
+\frac{\operatorname{Var}[\varepsilon]}{2}
+=
+\frac{(0.5)^2}{2}
+=
+\boxed{0.125}.
+\]
+
+The training risk \(0.117523\) is below \(0.125\) because least squares
+was fitted on the training data and also fitted some of its random
+noise.
+
+The fresh test risk is higher because the model cannot predict the new
+random noise in the test set.
+
+
+\subsection*{Problem 5.2: Gradient Descent}
+
+The empirical risk :
+
+\[
+\widehat{R}(\mathbf{w})
+=
+\frac{1}{2n}
+\left\|
+X\mathbf{w}-\mathbf{y}
+\right\|^2.
+\]
+
+The gradient is derived as :
+
+\[
+\boxed{
+\nabla_{\mathbf{w}}\widehat{R}(\mathbf{w})
+=
+\frac{1}{n}
+X^{\top}
+\left(X\mathbf{w}-\mathbf{y}\right)
+}.
+\]
+
+The gradient-descent update :
+
+\[
+\mathbf{w}^{t+1}
+=
+\mathbf{w}^{t}
+-
+\eta
+\nabla_{\mathbf{w}}
+\widehat{R}\left(\mathbf{w}^{t}\right).
+\]
+
+\[
+\mathbf{w}^{t+1}
+=
+\mathbf{w}^{t}
+-
+\frac{\eta}{n}
+X^{\top}
+\left(X\mathbf{w}^{t}-\mathbf{y}\right).
+\]
+
+The final empirical risks after \(20\) iterations are
+
+\[
+\begin{array}{c|c}
+\eta & \text{Final empirical risk}\\
+\hline
+0.005 & 30.7255\\
+0.5   & 0.117533\\
+1.3   & 384.81
+\end{array}
+\]
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[
+        width=0.75\linewidth,
+        trim=0 0 0 0.1cm,
+        clip
+    ]{Screenshot 2026-09-14 150141.png}
+    \caption{Gradient-descent empirical-risk curves for
+    \(\eta\in\{0.005,0.5,1.3\}\).}
+    \label{fig:gd-risk-curves}
+\end{figure}
+
+For \(\eta=0.005\), the step size is very small, so the risk decreases
+slowly and has not reached the optimal point after \(20\) iterations.
+
+For \(\eta=0.5\), the step size is large enough to converge near the
+optimal point while remaining stable.
+
+For \(\eta=1.3\), the step size is too large, so it overshoots the
+optimal point and the risk increases.
+
+The best result is obtained when
+
+\[
+\boxed{\eta=0.5}.
+\]
+
+Its final risk is
+
+\[
+\widehat{R}(\mathbf{w}_{20})
+=
+0.117533.
+\]
+
+The closed-form risk is
+
+\[
+\widehat{R}\left(\mathbf{w}_{\mathrm{LS}}\right)
+=
+0.117523.
+\]
+
+\[
+0.117533-0.117523
+=
+\boxed{0.000010}.
+\]
+
+Therefore, \(\eta=0.5\) gets the closest to the closed-form optimal value.
+
+
+\subsection*{Problem 5.3: Stochastic Gradient Descent}
+
+For one randomly selected example \(i\), the loss is
+
+\[
+L_i(\mathbf{w})
+=
+\frac{1}{2}
+\left(
+\mathbf{w}^{\top}\mathbf{x}_i-y_i
+\right)^2.
+\]
+
+The single-example gradient is
+
+\[
+\boxed{
+\nabla_{\mathbf{w}}L_i(\mathbf{w})
+=
+\left(
+\mathbf{w}^{\top}\mathbf{x}_i-y_i
+\right)\mathbf{x}_i
+}.
+\]
+
+\[
+\mathbf{w}^{t+1}
+=
+\mathbf{w}^{t}
+-
+\eta
+\nabla_{\mathbf{w}}
+L_i\left(\mathbf{w}^{t}\right).
+\]
+
+\[
+\mathbf{w}^{t+1}
+=
+\mathbf{w}^{t}
+-
+\eta
+\left(
+(\mathbf{w}^{t})^{\top}\mathbf{x}_i-y_i
+\right)\mathbf{x}_i.
+\]
+
+The final empirical risks after \(1000\) iterations are
+
+\[
+\begin{array}{c|c}
+\eta & \text{Final empirical risk}\\
+\hline
+0.001 & 5.886\\
+0.01  & 0.23842\\
+0.02  & 94.3621
+\end{array}
+\]
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[
+        width=0.75\linewidth,
+        trim=0 0 0 0cm,
+        clip
+    ]{Screenshot 2026-09-14 150154.png}
+    \caption{SGD empirical-risk curves for
+    \(\eta\in\{0.001,0.01,0.02\}\).}
+    \label{fig:sgd-risk-curves}
+\end{figure}
+
+\textbf{Gradient evaluations and passes:}
+
+\[
+\begin{array}{c|c|c}
+\text{Method}
+&
+\text{Examples per step}
+&
+\text{Total passes}\\
+\hline
+\text{GD}
+&
+1000
+&
+\frac{20(1000)}{1000}=20\\[4pt]
+\text{SGD}
+&
+1
+&
+\frac{1000(1)}{1000}=1
+\end{array}
+\]
+
+For GD,
+
+\[
+20\text{ steps}\times1000\text{ examples}
+=
+20000\text{ example-gradient evaluations}.
+\]
+
+For SGD,
+
+\[
+1000\text{ steps}\times1\text{ example}
+=
+1000\text{ example-gradient evaluations}.
+\]
+
+The SGD curves are jagged because every update is calculated using one
+randomly selected sample. Some updates may temporarily increase the
+full training risk.
+
+The best GD result is
+
+\[
+\widehat{R}_{\mathrm{GD}}
+=
+0.117533
+\qquad
+\text{using }20\text{ passes}.
+\]
+
+The best SGD result is
+
+\[
+\widehat{R}_{\mathrm{SGD}}
+=
+0.23842
+\qquad
+\text{using approximately }1\text{ pass}.
+\]
+
+Therefore,
+
+\[
+\boxed{
+\widehat{R}_{\mathrm{GD}}
+<
+\widehat{R}_{\mathrm{SGD}}
+}.
+\]
+
+GD reached the lower objective here, but it used \(20\) passes over the
+training data, while SGD used approximately one pass.
+
+\end{document}

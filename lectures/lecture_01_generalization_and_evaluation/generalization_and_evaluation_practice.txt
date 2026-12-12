@@ -1,0 +1,86 @@
+Generalization Gap / Sampling Noise
+Adaptive Overfitting
+Distribution Shift (External Validity)
+Data Contamination
+Construct Validity
+
+Scenario A (A neural network is trained on historical housing price data from 2010 to 2018 in Los Angeles, achieving excellent test performance on held-out IID data. When deployed to predict housing prices in late 2026, its predictions are wildly inaccurate due to post-pandemic economic fluctuations, new interest rate environments, and inflation ) - Distribution Shift
+-Distribution shift has happened, the IID features and rules were same while taking the new test set but the inflation in the economic values and modern interest rates has caused the model to perform bad. The rents for a 2B/2B would have been 400 dollars back in the time but due to high demand the prices might have risen up to 900 dollars which the model failed to adapt.
+--When you train on data from 2010 to 2018 ($D$) and deploy in 2026 ($D'$), the underlying environment, economic rules, inflation, and interest rates have fundamentally changed ($D \neq D'$)1. Even if your model had a near-zero generalization gap during training, its external validity is compromised because the deployment distribution no longer matches the training distribution
+
+Scenario B (An educational technology group trains an AI coding tutor. To maximize the model's score on a standardized Python programming benchmark, they run 200 optimization cycles—tweaking hyperparameters, prompt structures, and model architectures. Each tweak is saved only if it improves the score on that benchmark's public test set. When they finally evaluate their best model on a newly collected, private set of similar Python questions, the performance is significantly lower) - Adaptive Overfitting
+-The significant performance drop on the newly collected test set is because the model went into adaptive overfitting, so basically when the group tweaked the hyperparameters each time to improve the results on the unseen IID test data, they have accidently leaked the test data or made the model overfit to the test data instead of generalizing, so while encountering a newer data, the model gave poor performance.
+--The key mechanism here is the feedback loop. By running 200 optimization cycles and only keeping changes that improved performance on that public test set, the developers were implicitly fitting to the test set itself
+. Once evaluated on a genuinely unseen, private dataset, the model’s performance crashed because it had adapted to the specific idiosyncrasies of the public benchmark.
+
+Scenario C (A natural language processing team evaluates a language model on a standard sentiment analysis benchmark. The model achieves an astonishing 99.5% accuracy. However, a manual audit reveals that the benchmark's test split questions, along with their ground-truth labels, have been hosted on a public GitHub repository that was crawled during the model's web-scale pre-training phase) - Data Contamination
+-This is the case of data contamination, where the automated crawler might have gathered the test data and feed it to the model while the training phase, and while building the test dataset, we have encountered this same test result which is a false result. This can be identified by giving the model the first few tokens of the test data and checking if the model is generating the exact test output, if it does the model has already seen the test data.
+--Giving a model a starting fragment of a test instance and checking if it completes the exact rest of the test case is called "guided instruction completion" (or the Time Travel test)
+. If it can reproduce the rest of the benchmark instance verbatim, we know it memorised the test split during its web-scale pre-training phase
+
+Scenario D (A machine learning system is evaluated on a multiple-choice logical reasoning exam and scores in the 95th percentile. A startup's marketing material asserts that because the model scored so highly on this test, it possesses human-level executive planning and abstract reasoning capabilities. When deployed in a real-world supply chain management tool, it fails to perform basic scheduling and resource planning tasks) - Construct Validity
+-The model has done well on the MCQ which might be a different set of tasks than that is tested on, it might be find the odd one out or something simpler but while deploying on the real time, it encountered a different task which it wasn't trained on, so we can't assume that the model is human level just because it performed well on a particular task.
+--In science and psychology, a construct is an abstract, latent (hidden) human trait or capability that you cannot measure directly. Examples include:
+"Intelligence"
+"Mathematical reasoning"
+"Executive planning"
+"Language understanding"
+Since you cannot put a scale inside a model's brain to weigh its "planning ability," you must use a proxy measurement—like a multiple-choice logical reasoning exam
+Construct validity asks a crucial question: Does our concrete, narrow proxy measurement actually reflect the abstract theoretical construct we claim it measures?
+In Scenario D:
+The proxy measurement is the multiple-choice exam (on which the model scored in the 95th percentile)
+The theoretical construct the startup claimed to measure is “human-level executive planning and abstract reasoning”
+The failure of construct validity is revealed when the model is deployed in a real-world supply chain tool and fails completely at scheduling
+The test score was highly trustworthy (meaning it wasn't contaminated, it wasn't noise, and it generalized perfectly to similar test questions), but the score didn't mean what the startup thought it meant. The multiple-choice test was likely measuring something simpler, such as specialized pattern matching or question-answering heuristics, rather than the true latent construct of complex executive planning.
+To represent this mathematically, we model a benchmark's expected score $E[X_i]$ as depending on a vector of unobserved latent constructs $\theta$ through a loading vector $\Lambda_i$10
+$$E[X_i] = \mu_i + \Lambda_i\theta$$
+Construct validity only holds if the test's loading vector $\Lambda_i$ concentrates heavily on the specific coordinate of the abstract capability we actually care about10. If it loads on some other shallow heuristic instead, our inference is invalid!
+
+
+QUESTION 2
+Decoupling the ImageNet Replication Gaps (Empirical Risk Decomposition)
+In 2019, Recht et al. built a brand new test set for ImageNet by meticulously copying the original data collection pipeline (same keywords, same MTurk labeling protocol, and same class balance) to see if classifiers genuinely generalized. Every single model's accuracy dropped on this new test set by 11 to 14 percentage points. To understand why this happened, we use a formal risk decomposition
+
+Define what each of these three gaps represents conceptually in 1 sentence each
+Adaptivity Gap 
+Distribution Gap 
+Generalization Gap 
+
+-1. Adaptivity Gap (Ls - Ld): Means that the Model has been adapted to the original test data in the repetitive training over the time period to do well on the test dataset, so indirectly we have adapted to the test data without actually leaking the test data.
+--The difference between empirical test error on test set $S$ and true expected risk on distribution $D$, caused by adaptively reusing the test set (e.g., iteratively tweaking hyperparameters to boost test scores).
+
+-Distribution Gap (Ld - Ld'): When we create new dataset from the same distrubution using the same protocols and methodolgy after a time period, the newly genereated dataset will be different from the original one. This might be because of the enteranl reasons and due the constant change in the real time environment.
+--The difference in true expected risk between the original underlying distribution $D$ and the new underlying distribution $D'$. Even when replicating the data collection pipeline, subtle shifts in data difficulty or context create $D \neq D'$.
+
+-Generalization Gap (Ld' - Ls'): When we genuinly take a bad set of examples to test the data like the new images have issues like blurriness and disturbance in the newly taken data from the same distribution. This might have caused to drop in performance
+--The purely statistical estimation error arising because $S'$ is a finite random sample drawn from $D'$. This is the finite-sample variance bounded by Hoeffding's inequality.
+
+In the ImageNet replication study, the researchers observed a striking pattern: later, more heavily-tuned models actually saw smaller drops in accuracy than earlier models (the slope of new vs. original accuracy was $> 1$)
+
+Which of the three gaps above does this pattern rule out as the primary cause of the accuracy drop, and why?
+By elimination, what was the actual cause of the 11–14% drop?
+
+-2. I think the adaptivity gap is ruled out but I am not sure about the right explanation, but i think if we take the hoeffding bound, we will get a neglible probabilty that can be ignored and once the if the data size is  increased we will get the accuracy, is this explanantion correct ? I think i am confusing with adaptivity gap and generalization gap, but those are ruled out.
+--On ImageNet (with test set size $n = 10,000$), Hoeffding's inequality shows sampling noise moves test accuracy by at most $\pm 1.4\%$5. A two-sample Hoeffding test yields $p \approx 5 \times 10^{-88}$4, proving that a 11–14% drop cannot be sampling noise.
+-- If adaptive overfitting (hyperparameter tuning/p-hacking on test set $S$) was the cause, then older models would perform well on $S'$ while newer, heavily-tuned models would show diminishing returns and huge drops26. But in reality, newer, heavily-tuned models saw smaller drops and achieved higher accuracy on $S'$ (the slope of new vs. original accuracy was $> 1$)
+
+-The original drop in accuracy was caused by the Distribution Gap because the images got harder and complex over the time in the real world and the model was not adapted nor trained to predict it.
+--By elimination, the drop was caused almost entirely by the Distribution Gap $(L_D - L_{D'})$—the new test set contained images that were subtly harder (as measured by crowdworker selection frequency).
+
+QUESTION 5
+matrix
+1x1: The Given data was generated from the original distribution (D!=D') (distribution shift)
+1x2: The model has already been exposed or trained on the test dataset (data leakage)
+
+2x1: This reduces the model performance and reduce the accuracy because it hasn't been trained on the new Distribution (D') (understate ability)
+2x2: This provides a false accuracy values because the test results are already in model training (overstate ability)
+
+3x1: This happens when we push the model onto the real world deployment.
+3x2: This happens when we test the model and acquire the benchmarks
+
+
+a) If a benchmark data shares an exact 13 - tokens sequentially from the pre-training corpous, then we can be able to concule that the dataset is contaminated according to Brown et al.
+--Brown et al. (GPT-3 paper) flagged a test item as contaminated if any 13-token sequence matched the pre-training corpus verbatim.
+Why it produces False Alarms: Web-scale corpora contain massive amounts of non-informative, repetitive text (e.g., copyright disclaimers, generic prompt instructions like "Choose the best answer from the following choices:", or common web footers). A test instance might trigger a 13-gram match due to boilerplate text without the model having ever seen the actual question or ground-truth answer  
+
+b) If we prompt the LLM model with "test split" or name of the benchmark and then randomly provide some sequence from the test data without any proper meaning and asking the model to complete the rest, if the model does it, then we can conclude that the dataset is contaminated.
