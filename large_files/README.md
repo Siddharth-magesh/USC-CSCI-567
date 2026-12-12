@@ -10,11 +10,11 @@ The compressed lecture PDFs are in their lecture folders. The local checkout kee
 | [Lecture 06 handwritten notes](../lectures/lecture_06_unsupervised_learning/unsupervised_learning_handwritten_notes.pdf) | 29.49 MB | 9.49 MB |
 | [Lecture 07 annotated slides](../lectures/lecture_07_neural_networks_and_optimization/neural_networks_and_optimization_annotated_slides.pdf) | 36.91 MB | 24.12 MB |
 
-## Books pending review
+## Textbook originals
 
-These PDFs are available in the local checkout.
+The [textbook index](../references/books/README.md) links to complete books and chapter-aligned volumes under 25 MB. The original single-file PDFs are available in the local checkout.
 
-| File path relative to this folder | Size |
+| File | Size |
 | --- | ---: |
-| references/books/artificial_intelligence_a_modern_approach_global_4th_edition.pdf | 32.83 MB |
-| references/books/probabilistic_machine_learning_an_introduction.pdf | 92.32 MB |
+| `references/books/artificial_intelligence_a_modern_approach_global_4th_edition.pdf` | 32.83 MB |
+| `references/books/probabilistic_machine_learning_an_introduction.pdf` | 92.32 MB |

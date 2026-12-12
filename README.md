@@ -24,7 +24,7 @@ Use the lecture folders to find slides, handwritten notes, worked derivations, p
 
 ## Homework
 
-Each assignment folder contains the write-up, Python implementation, plots, and submission ZIP. Problem sets and datasets are included where available. The repository copies omit student IDs.
+Each assignment folder contains the write-up, Python implementation, plots, and submission ZIP. Problem sets and datasets are included where available. Homework 1 and 2 also include handwritten notes. The repository copies omit student IDs.
 
 | Assignment | Topics |
 | --- | --- |
@@ -36,7 +36,7 @@ The Python assignments use NumPy and Matplotlib. Run homework 1 from its assignm
 
 ## Study and exam preparation
 
-- [Study guides](study_guides/) include the eight-week study plan and revision notes for lectures 1–6.
+- [Study guides](study_guides/) include the eight-week study plan, revision notes for lectures 1–6, and [handwritten notes on risk, generalization, and linear models](study_guides/risk_generalization_and_linear_models_handwritten_notes.pdf).
 - [Exam preparation](exams/) includes the final practice exam, solutions, and four formula sheets. The [official course schedule](https://spkreddy.org/csci567fall2026.html) also provides the midterm practice exam and solutions.
 
 ## Course project
@@ -59,10 +59,12 @@ The Spring archive includes earlier CSCI 567 materials and past exams collected 
 
 ## References
 
+[Browse the textbook PDFs](references/books/README.md)
+
 - [Probabilistic Machine Learning: An Introduction](https://probml.github.io/pml-book/book1.html)
 - [The Elements of Statistical Learning](https://hastie.su.domains/ElemStatLearn/)
 - [Mathematics for Machine Learning](https://mml-book.github.io/)
 - [Artificial Intelligence: A Modern Approach, fourth global edition](https://aima.cs.berkeley.edu/~russell/aima/global-index.html)
 - [Support-Vector Networks](https://doi.org/10.1007/BF00994018)
 
-The [large-file inventory](large_files/) lists PDFs held locally for review. The local checkout also includes reference PDFs and original homework submissions under `local_only/`. Course and third-party materials retain their original attribution and terms.
+The [large-file inventory](large_files/) lists the original PDFs retained locally and links to their smaller copies. The local checkout also includes reference PDFs and original homework submissions under `local_only/`. Course and third-party materials retain their original attribution and terms.
