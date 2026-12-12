@@ -37,7 +37,7 @@ The Python assignments use NumPy and Matplotlib. Run homework 1 from its assignm
 ## Study and exam preparation
 
 - [Study guides](study_guides/) include the eight-week study plan, revision notes for lectures 1–6, and [handwritten notes on risk, generalization, and linear models](study_guides/risk_generalization_and_linear_models_handwritten_notes.pdf).
-- [Exam preparation](exams/) includes the final practice exam, solutions, and four formula sheets. The [official course schedule](https://spkreddy.org/csci567fall2026.html) also provides the midterm practice exam and solutions.
+- [Exam preparation](exams/) includes the [midterm practice solutions](exams/midterm_practice_solutions.pdf), final practice exam and solutions, and four formula sheets. The midterm practice questions are on the [official course schedule](https://spkreddy.org/csci567fall2026.html).
 
 ## Course project
 
@@ -65,6 +65,6 @@ The Spring archive includes earlier CSCI 567 materials and past exams collected 
 - [The Elements of Statistical Learning](https://hastie.su.domains/ElemStatLearn/)
 - [Mathematics for Machine Learning](https://mml-book.github.io/)
 - [Artificial Intelligence: A Modern Approach, fourth global edition](https://aima.cs.berkeley.edu/~russell/aima/global-index.html)
-- [Support-Vector Networks](https://doi.org/10.1007/BF00994018)
+- [Support-Vector Networks](references/papers/cortes_and_vapnik_support_vector_networks.pdf) by Corinna Cortes and Vladimir Vapnik. [DOI](https://doi.org/10.1007/BF00994018)
 
-The [large-file inventory](large_files/) lists the original PDFs retained locally and links to their smaller copies. The local checkout also includes reference PDFs and original homework submissions under `local_only/`. Course and third-party materials retain their original attribution and terms.
+Original homework submissions are retained in `local_only/` in the local checkout. Course and third-party materials retain their original attribution and terms.
