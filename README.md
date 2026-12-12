@@ -46,13 +46,23 @@ The Python assignments use NumPy and Matplotlib. Run homework 1 from its assignm
 - [Project code on GitHub](https://github.com/Siddharth-magesh/sam-replication)
 - [Project materials on Google Drive](https://drive.google.com/drive/folders/1wOFLRiyPNFpW4QuUn8iiO1OnYYE06m1H?usp=drive_link)
 
+## Spring 2026 archive
+
+The Spring archive includes earlier CSCI 567 materials and past exams collected for review.
+
+- [Lecture slides](spring_2026/lectures/)
+- [Discussion and problem-solving materials](spring_2026/discussions/)
+- [Past exams and practice solutions](spring_2026/exams/)
+- [Supplementary references](spring_2026/references/)
+
+[Official Spring 2026 course website](https://vatsalsharan.github.io/spring26.html)
+
 ## References
 
-- [Spring 2026 CSCI 567 course materials](https://vatsalsharan.github.io/spring26.html)
 - [Probabilistic Machine Learning: An Introduction](https://probml.github.io/pml-book/book1.html)
 - [The Elements of Statistical Learning](https://hastie.su.domains/ElemStatLearn/)
 - [Mathematics for Machine Learning](https://mml-book.github.io/)
 - [Artificial Intelligence: A Modern Approach, fourth global edition](https://aima.cs.berkeley.edu/~russell/aima/global-index.html)
 - [Support-Vector Networks](https://doi.org/10.1007/BF00994018)
 
-The [large-file inventory](large_files/) lists PDFs held locally for review. The local checkout also includes the earlier-semester archive, reference PDFs, and original homework submissions under `local_only/`. Course and third-party materials retain their original attribution and terms.
+The [large-file inventory](large_files/) lists PDFs held locally for review. The local checkout also includes reference PDFs and original homework submissions under `local_only/`. Course and third-party materials retain their original attribution and terms.
